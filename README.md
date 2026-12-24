@@ -31,6 +31,7 @@ Je me spécialise en intelligence artificielle, avec un intérêt particulier po
 ## Le site
 
 - **Sans framework ni dépendance à installer** : HTML, CSS et JavaScript, dans un seul fichier
+- **Bilingue**, français et anglais, avec deux drapeaux en haut de page
 - **Responsive**, du téléphone au grand écran
 - **Projets filtrables** par domaine : IA, web, hardware et C
 - **Animations au défilement**, réduites si le visiteur l'a demandé dans son système

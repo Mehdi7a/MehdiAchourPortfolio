@@ -181,6 +181,7 @@ html.js h2.rv.in em{background-size:100% 100%}
 <nav aria-label="Navigation principale">
 <a class="logo" href="#top">M. Achour</a>
 <a href="#projets">Projets</a><a href="#engagements">Clubs</a><a href="#parcours">Parcours</a><a href="#competences">Compétences</a><a href="#contact">Contact</a>
+<div class="lang"><button type="button" data-l="fr" lang="fr" aria-label="Français" title="Français" aria-pressed="true"><svg viewBox="0 0 45 30" aria-hidden="true"><path fill="#fff" d="M0 0h45v30H0z"/><path fill="#0055A4" d="M0 0h15v30H0z"/><path fill="#EF4135" d="M30 0h15v30H30z"/></svg></button><button type="button" data-l="en" lang="en" aria-label="English" title="English" aria-pressed="false"><svg viewBox="7.5 0 45 30" aria-hidden="true"><clipPath id="uk"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><path fill="#012169" d="M0 0h60v30H0z"/><g fill="none"><path stroke="#fff" stroke-width="6" d="M0 0l60 30m0-30L0 30"/><path clip-path="url(#uk)" stroke="#C8102E" stroke-width="4" d="M0 0l60 30m0-30L0 30"/><path stroke="#fff" stroke-width="10" d="M30 0v30M0 15h60"/><path stroke="#C8102E" stroke-width="6" d="M30 0v30M0 15h60"/></g></svg></button></div>
 </nav>
 
 <header class="hero" id="top">
@@ -324,7 +325,7 @@ rows.forEach(function(r){var ok=b.dataset.f==="all"||r.dataset.c.split(" ").inde
 if(ok){r.classList.remove("show");void r.offsetWidth;r.classList.add("show");r.classList.add("in")}})})});
 var ml=document.querySelector(".mail"),ok=document.querySelector(".ok"),tm;
 ml.addEventListener("click",function(e){e.preventDefault();
-function done(g){ok.textContent=g?"Adresse copiée":"Copie impossible, sélectionnez l’adresse.";clearTimeout(tm);tm=setTimeout(function(){ok.textContent=""},2500)}
+function done(g){var en=document.documentElement.lang==="en";ok.textContent=g?(en?"Address copied":"Adresse copiée"):(en?"Copy failed, please select the address.":"Copie impossible, sélectionnez l’adresse.");clearTimeout(tm);tm=setTimeout(function(){ok.textContent=""},2500)}
 try{navigator.clipboard.writeText(ml.textContent.trim()).then(function(){done(true)},function(){done(false)})}catch(x){done(false)}});
 var up=document.querySelector(".up");
 addEventListener("scroll",function(){up.classList.toggle("show",scrollY>900)},{passive:true});
@@ -344,11 +345,16 @@ html{scroll-padding-top:4rem}
 .tags .win,.club.now::after{background:#C93A17;border-color:#C93A17}
 .row p:has(.lnk){margin:1.1rem 0 0}
 .shot img{max-height:21rem;object-fit:cover}
-.shot img[alt^="Mehdi"]{object-position:50% 25%}.shot img[alt^="Détections"]{object-position:50% 100%}
+.shot img[alt^="Mehdi"]{object-position:50% 25%}.shot img[alt^="Détections"],.shot img[alt^="Detections"]{object-position:50% 100%}
 @media (min-width:781px){.row>div:last-child{position:sticky;top:5rem;align-self:start}}
-@media (max-width:780px){nav{flex-wrap:nowrap;justify-content:space-between;gap:.4rem;font-size:.86rem}nav .logo{display:none}}
+@media (max-width:780px){nav{flex-wrap:nowrap;justify-content:space-between;gap:.4rem;font-size:.86rem}nav{flex-wrap:wrap;gap:0 .4rem}nav .logo{order:-2}.lang{order:-1}nav::after{content:"";flex-basis:100%;order:-1}html{scroll-padding-top:7rem}}
+/* Choix de la langue */
+.lang{display:flex}.lang button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.lang svg{display:block;width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(15,18,32,.25);opacity:.5;transition:opacity .2s}
+.lang button:hover svg{opacity:1}.lang [aria-pressed="true"] svg{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--ink)}
+html[lang="en"] .club.now::after{content:"current"}
 /* Animations du haut de page */
-@media (max-width:780px){.flow{top:3%;height:27%}}
+@media (max-width:780px){.flow{top:3%;height:22%}}
 h1 i{display:inline-block;font-style:normal;will-change:translate}
 @media (prefers-reduced-motion:no-preference){
 .anim h1 i{animation:letter .8s calc(var(--n)*55ms) cubic-bezier(.2,1.5,.4,1) both}
@@ -407,6 +413,178 @@ if(an)addEventListener("scroll",function(){sp=Math.min(7,sp+Math.abs(scrollY-sy)
 function f(){k=0;var c=-1;S.forEach(function(e,i){if(e.getBoundingClientRect().top<innerHeight*.4)c=i});if(scrollY+innerHeight>=document.documentElement.scrollHeight-4)c=S.length-1;a.forEach(function(x,i){i===c?x.setAttribute("aria-current","true"):x.removeAttribute("aria-current")})}
 addEventListener("scroll",function(){if(!k)k=requestAnimationFrame(f)},{passive:true});f();
 var b=[].slice.call(document.querySelectorAll(".flt button"));function p(){b.forEach(function(x){x.setAttribute("aria-pressed",x.classList.contains("on"))})}b.forEach(function(x){x.addEventListener("click",p)});p()})();
+</script>
+<script>
+/* Traduction : texte français de la page -> anglais. Un texte modifié dans la page doit l'être aussi ici. */
+(function(){
+var EN={
+"Retour en haut": "Back to top",
+"Navigation principale": "Main navigation",
+"Projets": "Projects",
+"Parcours": "Background",
+"Compétences": "Skills",
+"Portrait de Mehdi Achour": "Portrait of Mehdi Achour",
+"AI engineering student à l’ESPRIT, Tunis.": "AI engineering student at ESPRIT, Tunis.",
+"Je me spécialise en intelligence artificielle, avec un intérêt particulier pour la vision par ordinateur et les systèmes embarqués.": "I specialise in artificial intelligence, with a particular interest in computer vision and embedded systems.",
+"En stage chez AquaDeep, j’ai développé un modèle de détection d’objets et préparé les données pour l’entraîner. En équipe, j’ai participé à MinAI, une plateforme de port de pêche intelligent, et à Hist’Bunked, un outil contre la désinformation classé 3e en hackathon.": "During my internship at AquaDeep, I developed an object detection model and prepared the data to train it. As part of a team, I contributed to MinAI, a smart fishing port platform, and to Hist’Bunked, a tool against disinformation that placed 3rd in a hackathon.",
+"J’ai aussi été chef de projet pendant trois étés chez 2M Com, où j’ai appris à coordonner une équipe et à travailler avec des clients.": "I also spent three summers as a project manager at 2M Com, where I learned to coordinate a team and work with clients.",
+"Disponible pour un stage, écrivez-moi": "Available for an internship, get in touch",
+"3e au hackathon INSAT": "3rd at the INSAT hackathon",
+"Annotation de données": "Data annotation",
+"Systèmes embarqués": "Embedded systems",
+"Hackathon, 3e place": "Hackathon, 3rd place",
+"Développement web": "Web development",
+"En chiffres": "In numbers",
+"heures pour construire Hist’Bunked": "hours to build Hist’Bunked",
+"projets classés Top 30 à l’ESPRIT": "projects ranked in the Top 30 at ESPRIT",
+"clubs rejoints": "clubs joined",
+"étés comme chef de projet": "summers as a project manager",
+"Ce que j’ai": "What I’ve",
+"construit": "built",
+"Filtrer les projets": "Filter projects",
+"Tous": "All",
+"IA": "AI",
+"Hardware et C": "Hardware and C",
+"Logo MinAI, Smart Fishing Port": "MinAI logo, Smart Fishing Port",
+"Projet de l’équipe Heliora, Bal des Projets ESPRIT 2026": "Team Heliora project, ESPRIT Bal des Projets 2026",
+"MinAI, le port de pêche intelligent": "MinAI, the smart fishing port",
+"Notre stand MinAI au Bal des Projets 2026 : affiche sur un bateau de pêche, écran de la plateforme et décor marin": "Our MinAI stand at the Bal des Projets 2026: a poster on a fishing boat, the platform’s screen and a marine setting",
+"Notre stand au Bal des Projets 2026, à l’ESPRIT.": "Our stand at the Bal des Projets 2026, at ESPRIT.",
+"Une application en C++ et Qt pour gérer un port de pêche. Elle suit les navires en temps réel, guide les pêcheurs par GPS, gère les ressources, surveille l’environnement et analyse les prises. Des capteurs IoT et des outils d’IA aident à prendre les décisions. Le projet a été sélectionné pour le 13e Bal des Projets de l’ESPRIT.": "A C++ and Qt application for managing a fishing port. It tracks vessels in real time, guides fishermen by GPS, manages resources, monitors the environment and analyses catches. IoT sensors and AI tools support decision-making. The project was selected for ESPRIT’s 13th Bal des Projets.",
+"Voir le dépôt GitHub": "View the GitHub repository",
+"Logo AquaDeep": "AquaDeep logo",
+"Stage d’un mois chez AquaDeep, juin 2026": "One-month internship at AquaDeep, June 2026",
+"Détection de patelles": "Limpet detection",
+"Détections du modèle de patelles, encadrées avec leur score de confiance": "Detections from the limpet model, boxed with their confidence scores",
+"Détections du modèle, avec le score de confiance.": "Model detections, with confidence scores.",
+"Un modèle de vision par ordinateur qui repère les patelles sur une photo. Une grande partie du travail s’est faite avant le modèle : annoter les images qui servent à l’entraîner, puis à l’évaluer.": "A computer vision model that spots limpets in a photo. Much of the work came before the model itself: annotating the images used to train it, then to evaluate it.",
+"Logo Hist’Bunked": "Hist’Bunked logo",
+"Unbreaking News 2.0, hackathon Securinets × INSAT Press, nov. 2025": "Unbreaking News 2.0, Securinets × INSAT Press hackathon, Nov. 2025",
+"Mehdi tenant le chèque de la 3e place du hackathon Unbreaking News 2.0": "Mehdi holding the 3rd place cheque from the Unbreaking News 2.0 hackathon",
+"Remise du prix de la 3e place, 23 novembre 2025.": "3rd place award ceremony, 23 November 2025.",
+"Construit en 24 heures pendant le hackathon. L’outil évalue la fiabilité des sources et signale les fausses informations en temps réel.": "Built in 24 hours during the hackathon. The tool assesses the reliability of sources and flags false information in real time.",
+"3e place": "3rd place",
+"Sécurité": "Security",
+"Logo EcoInsight": "EcoInsight logo",
+"Projet web, sept. à déc. 2025": "Web project, Sept. to Dec. 2025",
+"Une application web, réalisée en équipe, pour suivre et entretenir son jardin. Des capteurs ESP32 mesurent la température et l’humidité, affichées en temps réel sur un tableau de bord. Un assistant IA donne des conseils de jardinage.": "A web application, built as a team, for monitoring and looking after a garden. ESP32 sensors measure temperature and humidity, shown in real time on a dashboard. An AI assistant gives gardening advice.",
+"Projet web, sept. à déc. 2026, en phase de test": "Web project, Sept. to Dec. 2026, in testing",
+"Une application Django pour gérer un club sportif. Président, entraîneur, joueurs, scouts et staff ont chacun leur identifiant et leur propre tableau de bord. Elle est encore en phase de test.": "A Django application for managing a sports club. The president, coach, players, scouts and staff each have their own login and their own dashboard. It is still in testing.",
+"En phase de test": "In testing",
+"5 rôles": "5 roles",
+"Connexion par profil": "Role-based login",
+"Voir la version de test": "View the test version",
+"ESPRIT, classé Top 30": "ESPRIT, ranked in the Top 30",
+"Striva, jeu vidéo en C avec SDL": "Striva, a video game in C with SDL",
+"Menu principal du jeu Striva : un personnage face à un ciel façon Van Gogh, avec les boutons Jouer, Options, Meilleurs scores": "Main menu of the game Striva: a character facing a Van Gogh-style sky, with Play, Options and High Scores buttons",
+"Menu principal de Striva.": "Striva’s main menu.",
+"Un jeu complet écrit en C avec SDL, du moteur graphique à la gestion des événements et à la physique.": "A complete game written in C with SDL, from the graphics engine to event handling and physics.",
+"Algorithmique": "Algorithms",
+"Manette Arduino pour Striva": "Arduino controller for Striva",
+"Manette Striva à l’écran LCD affichant les vies, le score et le temps, avec joystick et trois boutons": "Striva controller with an LCD screen showing lives, score and time, plus a joystick and three buttons",
+"La manette Striva : écran LCD (vies, score, temps), joystick et boutons.": "The Striva controller: LCD screen (lives, score, time), joystick and buttons.",
+"La manette de Striva, électronique et code compris. L’écran LCD affiche les vies, le score et le temps. Elle a un joystick, une LED RVB et des boutons configurables.": "The Striva controller, both electronics and code. The LCD screen shows lives, score and time. It has a joystick, an RGB LED and configurable buttons.",
+"Électronique": "Electronics",
+"Stage, été 2025": "Internship, summer 2025",
+"Site vitrine pour U2C": "Showcase website for U2C",
+"Page d’accueil du site vitrine de U2C, Unified Communication Concept": "Home page of the U2C, Unified Communication Concept, showcase website",
+"Page d’accueil du site de U2C.": "Home page of the U2C website.",
+"Le site de U2C (Unified Communication Concept), que j’ai dessiné et intégré pendant mon stage. Pensé d’abord pour le téléphone, travaillé pour le référencement, et livré à distance dans les délais.": "The website of U2C (Unified Communication Concept), which I designed and built during my internship. Mobile-first, optimised for search engines, and delivered remotely on schedule.",
+"Mes": "My",
+"Logo Securinets INSAT": "Securinets INSAT logo",
+"Oct. 2025 à sept. 2026": "Oct. 2025 to Sept. 2026",
+"Le club de cybersécurité de l’INSAT. Il organisait le hackathon où Hist’Bunked a fini 3e.": "INSAT’s cybersecurity club. It organised the hackathon where Hist’Bunked placed 3rd.",
+"Logo Lions Club Tunis ESPRIT": "Lions Club Tunis ESPRIT logo",
+"Depuis sept. 2026": "Since Sept. 2026",
+"Des actions de service avec le club de l’école.": "Community service with the school’s club.",
+"Logo DeepFlow": "DeepFlow logo",
+"Depuis oct. 2026": "Since Oct. 2026",
+"Une communauté autour de l’IA et de l’ingénierie des données.": "A community focused on AI and data engineering.",
+"Mon": "My",
+"parcours": "background",
+"Professionnel": "Professional",
+"Juin 2026": "June 2026",
+"Stage d’un mois en computer vision, AquaDeep": "One-month computer vision internship, AquaDeep",
+"Développement d’un modèle de détection de patelles": "Developed a limpet detection model",
+"Annotation de données et préparation des jeux d’images": "Annotated data and prepared image datasets",
+"Été 2025": "Summer 2025",
+"Stage, réseaux et développement web": "Internship, networking and web development",
+"Site vitrine responsive créé de A à Z": "Built a responsive showcase website from scratch",
+"Configuration réseau et caméras IP": "Configured networks and IP cameras",
+"Devis, mailing, contact fournisseurs": "Quotes, mailings and supplier contact",
+"Étés 2022 à 2024": "Summers 2022 to 2024",
+"Logo 2M Com": "2M Com logo",
+"Chef de projet chez 2M Com": "Project manager at 2M Com",
+"Agence de management, marketing, événementiel et conseil": "Management, marketing, events and consulting agency",
+"Coordination des équipes et suivi des projets": "Team coordination and project follow-up",
+"Relation client, logistique et organisation d’événements": "Client relations, logistics and event organisation",
+"Trois étés de suite, avec de plus en plus de responsabilités": "Three summers in a row, with growing responsibilities",
+"Académique": "Academic",
+"2024 à 2029": "2024 to 2029",
+"ESPRIT, école d’ingénieurs": "ESPRIT, engineering school",
+"1re année du cycle ingénieur, spécialité intelligence artificielle": "1st year of the engineering programme, specialising in artificial intelligence",
+"13e Bal des Projets, ESPRIT": "13th Bal des Projets, ESPRIT",
+"Équipe Heliora sélectionnée pour présenter MinAI, plateforme de port de pêche intelligent": "Team Heliora selected to present MinAI, a smart fishing port platform",
+"Développement en C++ et Qt, avec IoT et outils d’IA": "Developed in C++ and Qt, with IoT and AI tools",
+"3e place au hackathon Securinets × INSAT Press": "3rd place at the Securinets × INSAT Press hackathon",
+"Thème de l’édition Unbreaking News 2.0 : IA, presse et sécurité": "Theme of the Unbreaking News 2.0 edition: AI, press and security",
+"Détection de désinformation développée en 24 h à l’INSAT, Tunis": "Disinformation detection built in 24 hours at INSAT, Tunis",
+"2024 à 2025": "2024 to 2025",
+"Projets ESPRIT, Top 30 de la promotion": "ESPRIT projects, Top 30 of the year group",
+"Jeu vidéo en C/SDL et manette Arduino, tous deux classés": "Video game in C/SDL and Arduino controller, both ranked",
+"Ancien membre de l’IEEE : ateliers, conférences, réseau": "Former IEEE member: workshops, conferences, networking",
+"Bac mathématiques": "Baccalaureate in mathematics",
+"Lycée pilote Menzah 8, Tunis": "Lycée pilote Menzah 8 (selective high school), Tunis",
+"compétences": "skills",
+"Intelligence artificielle": "Artificial intelligence",
+"Détection d’objets": "Object detection",
+"Annotation et préparation de données": "Data annotation and preparation",
+"Traitement du langage (NLP)": "Natural language processing (NLP)",
+"Programmation": "Programming",
+"Langage C": "C language",
+"Qt pour les interfaces": "Qt for interfaces",
+"Embarqué et IoT": "Embedded and IoT",
+"Électronique embarquée": "Embedded electronics",
+"IoT et supervision en temps réel": "IoT and real-time monitoring",
+"Web et création": "Web and creative",
+"HTML/CSS responsive": "Responsive HTML/CSS",
+"UX/UI et référencement": "UX/UI and SEO",
+"Design graphique, suite Adobe": "Graphic design, Adobe suite",
+"Montage vidéo, Premiere Pro": "Video editing, Premiere Pro",
+"Outils et réseaux": "Tools and networks",
+"Git et GitHub": "Git and GitHub",
+"Réseaux informatiques": "Computer networks",
+"Gestion de projet": "Project management",
+"Pilotage d’équipes": "Team leadership",
+"Relation client": "Client relations",
+"Logistique événementielle": "Event logistics",
+"Travail en équipe": "Teamwork",
+"Langues": "Languages",
+"Français": "French",
+"natif": "native",
+"Arabe": "Arabic",
+"Anglais": "English",
+"Espagnol": "Spanish",
+"En dehors des cours": "Outside class",
+"Natation": "Swimming",
+"Photographie": "Photography",
+"Écrivez-": "Get in ",
+"moi": "touch",
+"Cliquer pour copier l’adresse": "Click to copy the address",
+"Je cherche un stage en ingénierie, idéalement en intelligence artificielle ou en vision par ordinateur. Je suis aussi ouvert aux missions freelance et aux collaborations. Je réponds sous 24 heures.": "I’m looking for an engineering internship, ideally in artificial intelligence or computer vision. I’m also open to freelance work and collaborations. I reply within 24 hours.",
+"© 2026 Mehdi Achour. Tunis, Tunisie.": "© 2026 Mehdi Achour. Tunis, Tunisia."
+};
+var set=[],w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+function add(fr,put){var k=fr.replace(/\s+/g," ").trim();if(Object.prototype.hasOwnProperty.call(EN,k))set.push([put,fr,fr.replace(/\S[\s\S]*\S|\S/,function(){return EN[k]})])}
+while(n=w.nextNode())if(!n.parentNode.closest("script,style,.lang"))(function(t){add(t.data,function(v){t.data=v})})(n);
+["alt","aria-label","title"].forEach(function(a){document.querySelectorAll("body ["+a+"]").forEach(function(e){if(!e.closest(".lang"))add(e.getAttribute(a),function(v){e.setAttribute(a,v)})})});
+var bs=[].slice.call(document.querySelectorAll(".lang button"));
+function go(l){document.documentElement.lang=l;set.forEach(function(x){x[0](x[l==="en"?2:1])});bs.forEach(function(b){b.setAttribute("aria-pressed",b.dataset.l===l)})}
+bs.forEach(function(b){b.addEventListener("click",function(){go(b.dataset.l);try{localStorage.setItem("lang",b.dataset.l)}catch(e){}})});
+var l=new URLSearchParams(location.search).get("lang");
+if(l!=="en"&&l!=="fr"){try{l=localStorage.getItem("lang")}catch(e){}}
+if(l==="en")go("en");
+})();
 </script>
 </body>
 </html>
