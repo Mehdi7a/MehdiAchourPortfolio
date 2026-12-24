@@ -25,7 +25,7 @@ nav a:not(.logo){text-decoration:none;border-bottom:2px solid transparent;transi
 nav a:not(.logo):hover{border-color:var(--ink)}
 /* hero */
 .hero{position:relative;padding:clamp(2.5rem,7vw,6rem) 0 clamp(3rem,7vw,6rem)}
-.flow{position:absolute;left:-5%;top:6%;width:110%;height:70%;pointer-events:none;overflow:visible}
+.flow{position:absolute;left:-5%;top:6%;width:110%;height:57%;pointer-events:none;overflow:visible}
 .flow path{fill:none;stroke:var(--ink);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.6s .3s cubic-bezier(.6,0,.2,1) forwards}
 .flow circle{fill:var(--r);opacity:0;animation:pop .4s 2.6s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}@keyframes pop{to{opacity:1}}
@@ -348,7 +348,7 @@ html{scroll-padding-top:4rem}
 @media (min-width:781px){.row>div:last-child{position:sticky;top:5rem;align-self:start}}
 @media (max-width:780px){nav{flex-wrap:nowrap;justify-content:space-between;gap:.4rem;font-size:.86rem}nav .logo{display:none}}
 /* Animations du haut de page */
-@media (max-width:780px){.flow{top:3%;height:36%}}
+@media (max-width:780px){.flow{top:3%;height:27%}}
 h1 i{display:inline-block;font-style:normal;will-change:translate}
 @media (prefers-reduced-motion:no-preference){
 .anim h1 i{animation:letter .8s calc(var(--n)*55ms) cubic-bezier(.2,1.5,.4,1) both}
